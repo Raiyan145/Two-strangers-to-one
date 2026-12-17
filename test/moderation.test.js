@@ -1,0 +1,17 @@
+const assert = require('assert');
+const { moderate } = require('../moderation');
+const ok = (t, n = 0) => moderate(t, n);
+assert.strictEqual(ok('hello bro').changed, false);
+assert.strictEqual(ok('ball is round').changed, false);
+assert.strictEqual(ok('বালক ছেলে').changed, false);
+assert.strictEqual(ok('চোদ্দ বছর').changed, false);
+assert.strictEqual(ok('my age is 19').changed, false);
+assert.strictEqual(ok('tui ekta harami').abusive, true);
+assert.strictEqual(ok('তুই একটা কুত্তার বাচ্চা').abusive, true);
+assert.strictEqual(ok('you fucking idiot').abusive, true);
+assert.match(ok('amar number 01712345678').text, /\[hidden\]/);
+assert.match(ok('০১৭১২৩৪৫৬৭৮ call me').text, /\[hidden\] call me/);
+assert.match(ok('insta: raiyan', 3).text, /\[hidden\]/);
+assert.strictEqual(ok('insta: raiyan', 12).hidden, false);
+assert.match(ok('visit www.test.com now', 50).text, /\[hidden\]/);
+console.log('moderation tests passed');
